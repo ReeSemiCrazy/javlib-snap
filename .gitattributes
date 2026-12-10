@@ -1,0 +1,10 @@
+# 统一换行：仓库里存 LF，检出时按平台转换
+* text=auto
+
+# Windows 专用脚本：检出保持 CRLF（避免 cmd.exe / 旧版 PowerShell 的怪问题）
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# 二进制
+*.exe binary
+*.png binary

@@ -1,0 +1,10 @@
+{
+  "javlibDomain": "www.javlibrary.com",
+  "langPath": "cn",
+  "autoOnClick": true,
+  "passiveWatch": true,
+  "ocrFallback": true,
+  "clickDelayMs": 420,
+  "listLeftFrac": 0.15,
+  "debug": false
+}
