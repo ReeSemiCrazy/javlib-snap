@@ -5,10 +5,11 @@
 config.json
 desktop/JavLibSnap-selftest*.txt
 
-# 源码目录里编译出的临时文件（正式产物在 desktop/JavLibSnap.exe）
+# 源码目录里编译出的临时文件（编译产物不再入库，走 GitHub Release）
 desktop-src/*.exe
 desktop-src/*.pdb
 desktop-src/.refs/
+desktop/*.exe
 
 # ============================================================
 #  测试产物

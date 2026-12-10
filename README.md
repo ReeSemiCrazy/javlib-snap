@@ -9,7 +9,7 @@
 
 番号从哪来：**迅雷的「复制下载链接 Ctrl+C」**（磁力链接 `dn=` 参数里就是任务名）。不靠 OCR，零误读。
 
-桌面版是编译好的单文件 exe（40 KB，零运行时依赖），也保留了一份 PowerShell 版作对照。
+桌面版是编译好的单文件 exe（40 KB，零运行时依赖），**从 [Releases](../../releases) 下载**；仓库里只放源码和一份 PowerShell 版作对照/回退。
 
 ---
 
@@ -17,8 +17,9 @@
 
 ### 桌面版
 
-1. 双击 `desktop/启动JavLibSnap.bat`（托盘出现绿色 J 图标，无控制台窗口）
-2. 迅雷里**单击选中**一个任务 → 标题右边出现 `JAV 番号 >` → 点它
+1. 到 [Releases](../../releases) 下载 `javlib-snap-v*.zip`，解压到任意目录
+2. 双击 `启动JavLibSnap.bat`（托盘出现绿色 J 图标，无控制台窗口）
+3. 迅雷里**单击选中**一个任务 → 标题右边出现 `JAV 番号 >` → 点它
 
 其它触发：`Ctrl+Alt+J` 立即查询光标所在行；或你自己按 `Ctrl+C`（被动监听，不碰你的剪贴板）。托盘菜单可改域名/语言、开关各功能、退出。
 
@@ -35,11 +36,11 @@
 ## 目录结构
 
 ```
-├─ desktop/                 桌面版成品（双击即用）
-│  ├─ JavLibSnap.exe            主程序（C# 编译，40 KB）
-│  ├─ JavLibSnap.ps1            同一功能的 PowerShell 版（对照/回退用）
+├─ desktop/                 桌面版运行文件
+│  ├─ JavLibSnap.ps1            PowerShell 版（对照/回退用）
 │  ├─ 启动JavLibSnap.bat        启动器（有 exe 走 exe，没有则退回 ps1）
 │  └─ config.example.json       配置模板
+│     （JavLibSnap.exe 不入库，从 Releases 下载后放到这里）
 ├─ desktop-src/             桌面版 C# 源码
 │  ├─ Native.cs                 Win32 互操作（窗口枚举/按键/DPI/置顶）
 │  ├─ Core.cs                   配置、番号规则、剪贴板、OCR、行定位
@@ -65,11 +66,13 @@
 
 ## 编译桌面版
 
-`desktop/JavLibSnap.exe` 已经编好并入库，一般不用重编。改了 `desktop-src/*.cs` 之后：
+Release 里的 exe 是这么编出来的；改了 `desktop-src/*.cs` 之后自己重编：
 
 ```powershell
 powershell -File desktop-src\build.ps1
 ```
+
+产物落在 `desktop\JavLibSnap.exe`（已 gitignore，不会被误提交）。
 
 脚本会自动找编译器（Visual Studio / VS Build Tools 的 Roslyn `csc.exe`，退回 .NET Framework 自带的）、找 .NET Framework 4.8 参考程序集、找 Windows SDK 的合并版 `Windows.winmd`。缺 `Windows.winmd` 时会自动编出**无 OCR 版本**（磁力链接没有 `dn=` 时就认不出番号），并在结束时提示。
 
